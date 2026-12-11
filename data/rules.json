@@ -1,0 +1,811 @@
+{
+  "meta": {
+    "brand": "Peykrun",
+    "domain": "peykrun.com",
+    "engineVersion": "1.0.0",
+    "supportedDistances": ["0-5k", "5k", "10k", "21k", "42k", "50k-80k", "100k-160k"],
+    "supportedWeeks": [8, 12, 16],
+    "defaultLanguage": "tr"
+  },
+  "periodization_3month": {
+    "phases": [
+      {
+        "id": "base",
+        "month": 1,
+        "name": { "tr": "Ay 1 — Temel Dayanıklılık", "en": "Month 1 — Aerobic Base" },
+        "ratios": { "endurance": 80, "speedTempo": 10, "strengthHills": 10 },
+        "focus": {
+          "tr": "Aerobik taban inşası, eklem adaptasyonu ve konuşma temposunda hacim kazanımı.",
+          "en": "Aerobic foundation, joint adaptation, and conversational-pace volume building."
+        }
+      },
+      {
+        "id": "build",
+        "month": 2,
+        "name": { "tr": "Ay 2 — Gelişim ve Yokuş Gücü", "en": "Month 2 — Build & Hill Strength" },
+        "ratios": { "endurance": 65, "speedTempo": 15, "strengthHills": 20 },
+        "focus": {
+          "tr": "Yokuş gücü, laktik asit toleransı, uzun koşular ve parkura özel dayanıklılık.",
+          "en": "Hill strength, lactate tolerance, long runs, and terrain-specific stamina."
+        }
+      },
+      {
+        "id": "peak_taper",
+        "month": 3,
+        "name": { "tr": "Ay 3 — Zirve ve Taper", "en": "Month 3 — Peak & Taper" },
+        "ratios": { "endurance": 30, "speedTempo": 60, "strengthHills": 10 },
+        "focus": {
+          "tr": "Yarış temposu keskinliği, kontrollü hacim düşüşü ve tam tazelenme.",
+          "en": "Race-pace sharpness, progressive mileage taper, and full recovery."
+        }
+      }
+    ],
+    "progressionRules": {
+      "minRecommendedUltraWeeks": 12,
+      "baseAdaptationWeeks": 3,
+      "weeklyIncreaseMinPct": 10,
+      "weeklyIncreaseMaxPct": 15,
+      "taperDaysBeforeRace": { "min": 10, "max": 15 },
+      "taperRules": {
+        "tr": [
+          "Yarışa son 10-15 gün kala sert ve çok uzun yüklenmeleri bırak, aktif toparlanmaya geç.",
+          "8K-12K sert tempolar yerine ısınma sonrası 5K-6K akıcı koşular veya 40-50 dk ter atma koşuları uygula.",
+          "Yarıştan 1 hafta önce uzun koşuyu 21K ile sınırla; 30K+ yükleme yapma."
+        ],
+        "en": [
+          "Drop hard and very long sessions in the final 10-15 days and shift to active recovery.",
+          "Swap 8K-12K hard tempos for light 5K-6K runs or 40-50 min sweat runs after warm-up.",
+          "Cap the long run 1 week out around 21K rather than 30K+."
+        ]
+      }
+    }
+  },
+  "paceZones": {
+    "description": {
+      "tr": "Tüm tempolar sporcunun güncel 10K süresine göre dinamik hesaplanır; 2.000m+ irtifada tüm tempolar otomatik %20 yavaşlatılır.",
+      "en": "All paces are dynamically calculated from the athlete's current 10K time; above 2,000m altitude all paces automatically slow by 20%."
+    },
+    "multipliersFrom10kPace": {
+      "walkJog": { "min": 1.38, "max": 1.55 },
+      "easy": { "min": 1.18, "max": 1.28 },
+      "normal": { "min": 1.10, "max": 1.16 },
+      "long": { "min": 1.20, "max": 1.32 },
+      "tempo": { "min": 1.00, "max": 1.05 },
+      "interval": { "min": 0.91, "max": 0.96 },
+      "hill": { "min": 1.08, "max": 1.22 }
+    },
+    "altitudeSlowdownFactor": 1.2,
+    "trailSlowdownFactor": 1.1
+  },
+  "workoutDefinitions": {
+    "easy": {
+      "label": { "tr": "Kolay Koşu (Aerobik)", "en": "Easy Run (Aerobic)" },
+      "effortPct": "60-70%",
+      "guidance": {
+        "tr": "Yanındakiyle rahatça konuşabileceğin, hatta şarkı söyleyebileceğin konforlu tempo.",
+        "en": "Conversational pace where you can speak comfortably or even sing."
+      }
+    },
+    "normal": {
+      "label": { "tr": "Normal Aerobik Koşu", "en": "Steady Aerobic Run" },
+      "effortPct": "70-75%",
+      "guidance": {
+        "tr": "Dengeli ritimde, kontrollü nefesle sürdürülen orta aerobik koşu.",
+        "en": "Controlled, balanced steady aerobic rhythm with calm breathing."
+      }
+    },
+    "long": {
+      "label": { "tr": "Uzun Dayanıklılık Koşusu", "en": "Long Endurance Run" },
+      "effortPct": "60-72%",
+      "guidance": {
+        "tr": "Yavaş başla, yakıt ve hidrasyon stratejini test et, koşu ekonomisini koru.",
+        "en": "Start conservatively, rehearse fueling and hydration, and protect running economy."
+      }
+    },
+    "tempo": {
+      "label": { "tr": "Tempo Koşusu", "en": "Tempo Run" },
+      "effortPct": "75-88%",
+      "warmupMin": 15,
+      "cooldownMin": 15,
+      "guidance": {
+        "tr": "15-20 dk ısınma sonrası 10K-15K yarış temposuna yakın sürdürülebilir efor; ardından 15-20 dk soğuma.",
+        "en": "15-20 min warm-up followed by sustained effort near 10K-15K race pace, then 15-20 min cool-down."
+      }
+    },
+    "interval": {
+      "label": { "tr": "İnterval", "en": "Interval Session" },
+      "effortPct": "88-95%",
+      "warmupMin": 15,
+      "cooldownMin": 15,
+      "guidance": {
+        "tr": "15-20 dk ısınma, hızlı tekrarlar arasında nabzı düşüren jog/yürüyüş dinlenmesi ve 15-20 dk soğuma.",
+        "en": "15-20 min warm-up, fast repeats with jog/walk HR recovery between sets, and 15-20 min cool-down."
+      }
+    },
+    "hill": {
+      "label": { "tr": "Yokuş / İniş-Çıkış", "en": "Hill / Ascent-Descent" },
+      "effortPct": "75-85%",
+      "warmupMin": 15,
+      "cooldownMin": 15,
+      "guidance": {
+        "tr": "Dik duruş, orta taban basışı, kısa seri adımlar; inişlerde dizler hafif bükülü şok emici pozisyonda.",
+        "en": "Upright posture, midfoot strike, quick short steps; soft bent knees as shock absorbers on descents."
+      }
+    },
+    "fartlek": {
+      "label": { "tr": "Fartlek (Hız Oyunu)", "en": "Fartlek" },
+      "effortPct": "70-88%",
+      "guidance": {
+        "tr": "Dalgalı parkurda kesintisiz tempo değişimleriyle laktik asit toleransı geliştirir.",
+        "en": "Continuous pace changes over rolling terrain to build lactate tolerance."
+      }
+    },
+    "walkJog": {
+      "label": { "tr": "Yürüyüş-Jog Adaptasyonu", "en": "Walk-Jog Adaptation" },
+      "effortPct": "55-65%",
+      "guidance": {
+        "tr": "Erken dönemde yüksek nabızda 40 dakikayı aşma; rahat konuşma temposunda süreye odaklan.",
+        "en": "Do not exceed 40 min at high HR early on; focus on time on feet at conversational effort."
+      }
+    },
+    "cross": {
+      "label": { "tr": "Çapraz Antrenman & Kuvvet", "en": "Cross-Training & Strength" },
+      "effortPct": "55-70%",
+      "guidance": {
+        "tr": "Bisiklet, yüzme veya yürüyüş + 3x12-15 vücut ağırlığı kuvvet ve mobilite. Bölgesel hassasiyet varsa sadece o bölgeyi dinlendir.",
+        "en": "Cycling, swimming, or walking + 3x12-15 bodyweight strength and mobility. Rest only sore areas while staying active."
+      }
+    },
+    "rest": {
+      "label": { "tr": "Dinlenme & Toparlanma", "en": "Rest & Recovery" },
+      "effortPct": "0%",
+      "guidance": {
+        "tr": "Tam dinlenme, uyku, 4-7-8 nefes egzersizi ve hafif esneme.",
+        "en": "Full rest, quality sleep, 4-7-8 breathing drill, and gentle mobility."
+      }
+    }
+  },
+  "ultra_50k_80k_16week": [
+    {
+      "week": 1,
+      "totalKm": 48,
+      "phase": "base",
+      "days": [
+        { "day": "Sat", "type": "easy", "km": 8, "title": { "tr": "8K Kolay Koşu", "en": "8K Easy Run" }, "detail": { "tr": "8K rahat aerobik tempo", "en": "8K easy aerobic pace" } },
+        { "day": "Sun", "type": "long", "km": 10, "title": { "tr": "10K Kolay Uzun", "en": "10K Easy Long" }, "detail": { "tr": "10K konuşma temposunda", "en": "10K conversational pace" } },
+        { "day": "Mon", "type": "easy", "km": 8, "title": { "tr": "8K Kolay Koşu", "en": "8K Easy Run" }, "detail": { "tr": "8K rahat aerobik tempo", "en": "8K easy aerobic pace" } },
+        { "day": "Tue", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + 4-7-8 nefes (3 dk)", "en": "Full rest + 4-7-8 breathing (3 min)" } },
+        { "day": "Wed", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K aerobik dayanıklılık", "en": "12K aerobic endurance" } },
+        { "day": "Thu", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K rahat ritim", "en": "10K relaxed rhythm" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + hafif mobilite", "en": "Full rest + light mobility" } }
+      ]
+    },
+    {
+      "week": 2,
+      "totalKm": 52,
+      "phase": "base",
+      "days": [
+        { "day": "Sat", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K rahat aerobik tempo", "en": "12K easy aerobic pace" } },
+        { "day": "Sun", "type": "long", "km": 10, "title": { "tr": "10K Kolay Uzun", "en": "10K Easy Long" }, "detail": { "tr": "10K arka arkaya bacak adaptasyonu", "en": "10K back-to-back leg adaptation" } },
+        { "day": "Mon", "type": "easy", "km": 8, "title": { "tr": "8K Kolay Koşu", "en": "8K Easy Run" }, "detail": { "tr": "8K toparlanma odaklı kolay koşu", "en": "8K recovery-oriented easy run" } },
+        { "day": "Tue", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + 4-7-8 nefes (5 dk)", "en": "Full rest + 4-7-8 breathing (5 min)" } },
+        { "day": "Wed", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K sabit aerobik tempo", "en": "12K steady aerobic pace" } },
+        { "day": "Thu", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K kolay koşu + esneme", "en": "10K easy run + stretching" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 3,
+      "totalKm": 54,
+      "phase": "base",
+      "days": [
+        { "day": "Sat", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K rahat tempo", "en": "12K easy pace" } },
+        { "day": "Sun", "type": "long", "km": 10, "title": { "tr": "10K Kolay Uzun", "en": "10K Easy Long" }, "detail": { "tr": "10K temel adaptasyon koşusu", "en": "10K base adaptation run" } },
+        { "day": "Mon", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + 4-7-8 nefes (7 dk)", "en": "Full rest + 4-7-8 breathing (7 min)" } },
+        { "day": "Tue", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K aerobik hacim", "en": "12K aerobic volume" } },
+        { "day": "Wed", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K akıcı tempo", "en": "10K smooth pace" } },
+        { "day": "Thu", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K kolay koşu", "en": "10K easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Temel faz tamamlandı — hız/tempo öncesi tazelenme", "en": "Base phase complete — freshen up before tempo/intervals" } }
+      ]
+    },
+    {
+      "week": 4,
+      "totalKm": 62.6,
+      "phase": "base",
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 10.5, "title": { "tr": "6K Tempo", "en": "6K Tempo" }, "detail": { "tr": "15 dk ısınma + 6K Tempo + 15 dk soğuma", "en": "15m WU + 6K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 14, "title": { "tr": "14K Kolay Uzun", "en": "14K Easy Long" }, "detail": { "tr": "14K kolay dayanıklılık koşusu", "en": "14K easy endurance run" } },
+        { "day": "Mon", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K aktif toparlanma temposu", "en": "12K active recovery pace" } },
+        { "day": "Tue", "type": "interval", "km": 7.6, "title": { "tr": "8x200m İnterval", "en": "8x200m Intervals" }, "detail": { "tr": "20 dk ısınma + 8x200m hızlı tekrar + 20 dk soğuma", "en": "20m WU + 8x200m fast repeats + 20m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 10.5, "title": { "tr": "6K Tempo", "en": "6K Tempo" }, "detail": { "tr": "15 dk ısınma + 6K Tempo + 15 dk soğuma", "en": "15m WU + 6K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K aerobik kolay koşu", "en": "14K aerobic easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + esneme", "en": "Full rest + mobility" } }
+      ]
+    },
+    {
+      "week": 5,
+      "totalKm": 68.4,
+      "phase": "build",
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 10.5, "title": { "tr": "6K Tempo", "en": "6K Tempo" }, "detail": { "tr": "15 dk ısınma + 6K Tempo + 15 dk soğuma", "en": "15m WU + 6K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 21, "title": { "tr": "21K Kolay Uzun", "en": "21K Easy Long" }, "detail": { "tr": "21K kolay uzun koşu (beslenme provası)", "en": "21K easy long run (fueling rehearsal)" } },
+        { "day": "Mon", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K toparlanma koşusu", "en": "10K recovery run" } },
+        { "day": "Tue", "type": "interval", "km": 6.9, "title": { "tr": "6x400m İnterval", "en": "6x400m Intervals" }, "detail": { "tr": "15 dk ısınma + 6x400m İnterval + 15 dk soğuma", "en": "15m WU + 6x400m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 12.5, "title": { "tr": "8K Tempo", "en": "8K Tempo" }, "detail": { "tr": "15 dk ısınma + 8K Tempo + 15 dk soğuma", "en": "15m WU + 8K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K kolay aerobik koşu", "en": "12K easy aerobic run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 6,
+      "totalKm": 77,
+      "phase": "build",
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 12.5, "title": { "tr": "8K Tempo", "en": "8K Tempo" }, "detail": { "tr": "15 dk ısınma + 8K Tempo + 15 dk soğuma", "en": "15m WU + 8K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 21, "title": { "tr": "21K Normal Uzun", "en": "21K Steady Long" }, "detail": { "tr": "21K normal aerobik ritimde uzun koşu", "en": "21K steady aerobic long run" } },
+        { "day": "Mon", "type": "normal", "km": 10, "title": { "tr": "10K Normal Koşu", "en": "10K Steady Run" }, "detail": { "tr": "10K normal tempo", "en": "10K steady pace" } },
+        { "day": "Tue", "type": "interval", "km": 9.5, "title": { "tr": "5x1000m İnterval", "en": "5x1000m Intervals" }, "detail": { "tr": "15 dk ısınma + 5x1000m İnterval + 15 dk soğuma", "en": "15m WU + 5x1000m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 14.5, "title": { "tr": "10K Tempo", "en": "10K Tempo" }, "detail": { "tr": "15 dk ısınma + 10K Tempo + 15 dk soğuma", "en": "15m WU + 10K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K kolay koşu", "en": "14K easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 7,
+      "totalKm": 89,
+      "phase": "build",
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 16.5, "title": { "tr": "12K Tempo", "en": "12K Tempo" }, "detail": { "tr": "15 dk ısınma + 12K Tempo + 15 dk soğuma", "en": "15m WU + 12K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 28, "title": { "tr": "28K Kolay Uzun", "en": "28K Easy Long" }, "detail": { "tr": "28K kolay uzun koşu + 60-80g/saat beslenme provası", "en": "28K easy long run + 60-80g/hr fueling rehearsal" } },
+        { "day": "Mon", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K rahat toparlanma", "en": "10K relaxed recovery" } },
+        { "day": "Tue", "type": "interval", "km": 10.5, "title": { "tr": "6x1000m İnterval", "en": "6x1000m Intervals" }, "detail": { "tr": "15 dk ısınma + 6x1000m İnterval + 15 dk soğuma", "en": "15m WU + 6x1000m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 12.5, "title": { "tr": "8K Tempo", "en": "8K Tempo" }, "detail": { "tr": "15 dk ısınma + 8K Tempo + 15 dk soğuma", "en": "15m WU + 8K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "easy", "km": 16, "title": { "tr": "16K Kolay Koşu", "en": "16K Easy Run" }, "detail": { "tr": "16K aerobik dayanıklılık", "en": "16K aerobic endurance" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + soğuk su/masaj", "en": "Full rest + cold water/massage" } }
+      ]
+    },
+    {
+      "week": 8,
+      "totalKm": 87,
+      "phase": "build",
+      "days": [
+        { "day": "Sat", "type": "long", "km": 21, "title": { "tr": "21K Kolay (Back-to-Back 1)", "en": "21K Easy (Back-to-Back 1)" }, "detail": { "tr": "21K kolay koşu — ertesi günkü 28K öncesi kontrollü efor", "en": "21K easy run — controlled effort ahead of tomorrow's 28K" } },
+        { "day": "Sun", "type": "long", "km": 28, "title": { "tr": "28K Kolay (Back-to-Back 2)", "en": "28K Easy (Back-to-Back 2)" }, "detail": { "tr": "28K yorgun bacaklarla ultra dayanıklılık", "en": "28K tired-legs ultra endurance" } },
+        { "day": "Mon", "type": "easy", "km": 8, "title": { "tr": "8K Kolay Koşu", "en": "8K Easy Run" }, "detail": { "tr": "8K çok hafif kan dolaşımı koşusu", "en": "8K very light flush run" } },
+        { "day": "Tue", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + magnezyum/uyku", "en": "Full rest + magnesium/sleep" } },
+        { "day": "Wed", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K rahat tempo", "en": "14K easy pace" } },
+        { "day": "Thu", "type": "easy", "km": 16, "title": { "tr": "16K Kolay Koşu", "en": "16K Easy Run" }, "detail": { "tr": "16K aerobik kolay koşu", "en": "16K aerobic easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 9,
+      "totalKm": 88,
+      "phase": "build",
+      "days": [
+        { "day": "Sat", "type": "interval", "km": 14.5, "title": { "tr": "10K İnterval Bloğu", "en": "10K Interval Block" }, "detail": { "tr": "15 dk ısınma + 10K İnterval + 15 dk soğuma", "en": "15m WU + 10K Interval + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 32, "title": { "tr": "32K Normal Uzun", "en": "32K Steady Long" }, "detail": { "tr": "32K normal tempo — yarış beslenme ve ekipman tam provası", "en": "32K steady pace — full race fueling & gear rehearsal" } },
+        { "day": "Mon", "type": "easy", "km": 8, "title": { "tr": "8K Kolay Koşu", "en": "8K Easy Run" }, "detail": { "tr": "8K kolay toparlanma", "en": "8K easy recovery" } },
+        { "day": "Tue", "type": "interval", "km": 10.5, "title": { "tr": "3x2000m İnterval", "en": "3x2000m Intervals" }, "detail": { "tr": "15 dk ısınma + 3x2000m İnterval + 15 dk soğuma", "en": "15m WU + 3x2000m Interval + 15m CD" } },
+        { "day": "Wed", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K rahat tempo", "en": "12K easy pace" } },
+        { "day": "Thu", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K kolay koşu", "en": "14K easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 10,
+      "totalKm": 99,
+      "phase": "build",
+      "days": [
+        { "day": "Sat", "type": "long", "km": 28, "title": { "tr": "28K Kolay (Back-to-Back 1)", "en": "28K Easy (Back-to-Back 1)" }, "detail": { "tr": "28K kolay uzun koşu — yüksek hacim bloğu 1. gün", "en": "28K easy long run — high-volume block day 1" } },
+        { "day": "Sun", "type": "long", "km": 32, "title": { "tr": "32K Kolay (Back-to-Back 2)", "en": "32K Easy (Back-to-Back 2)" }, "detail": { "tr": "32K kolay uzun koşu — 60K hafta sonu ultra simülasyonu", "en": "32K easy long run — 60K weekend ultra simulation" } },
+        { "day": "Mon", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K hafif aktif toparlanma", "en": "10K light active recovery" } },
+        { "day": "Tue", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + soğuk su/masaj protokolü", "en": "Full rest + cold water/massage protocol" } },
+        { "day": "Wed", "type": "tempo", "km": 16.5, "title": { "tr": "12K Tempo", "en": "12K Tempo" }, "detail": { "tr": "15 dk ısınma + 12K Tempo + 15 dk soğuma", "en": "15m WU + 12K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K kolay koşu", "en": "14K easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 11,
+      "totalKm": 90,
+      "phase": "peak_taper",
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 14.5, "title": { "tr": "10K Tempo", "en": "10K Tempo" }, "detail": { "tr": "15 dk ısınma + 10K Tempo + 15 dk soğuma", "en": "15m WU + 10K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 28, "title": { "tr": "28K Kolay Uzun", "en": "28K Easy Long" }, "detail": { "tr": "28K kolay dayanıklılık koşusu", "en": "28K easy endurance run" } },
+        { "day": "Mon", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K rahat tempo", "en": "12K easy pace" } },
+        { "day": "Tue", "type": "interval", "km": 9.5, "title": { "tr": "5x1000m İnterval", "en": "5x1000m Intervals" }, "detail": { "tr": "15 dk ısınma + 5x1000m İnterval + 15 dk soğuma", "en": "15m WU + 5x1000m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 14.5, "title": { "tr": "10K Tempo", "en": "10K Tempo" }, "detail": { "tr": "15 dk ısınma + 10K Tempo + 15 dk soğuma", "en": "15m WU + 10K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "easy", "km": 16, "title": { "tr": "16K Kolay Koşu", "en": "16K Easy Run" }, "detail": { "tr": "16K kolay koşu", "en": "16K easy run" } },
+        { "day": "Fri", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } }
+      ]
+    },
+    {
+      "week": 12,
+      "totalKm": 97,
+      "phase": "peak_taper",
+      "days": [
+        { "day": "Sat", "type": "long", "km": 21, "title": { "tr": "21K Kolay (Back-to-Back 1)", "en": "21K Easy (Back-to-Back 1)" }, "detail": { "tr": "21K kolay koşu", "en": "21K easy run" } },
+        { "day": "Sun", "type": "long", "km": 32, "title": { "tr": "32K Kolay (Back-to-Back 2)", "en": "32K Easy (Back-to-Back 2)" }, "detail": { "tr": "32K kolay uzun koşu — son büyük uzun prova", "en": "32K easy long run — final major long rehearsal" } },
+        { "day": "Mon", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K toparlanma koşusu", "en": "10K recovery run" } },
+        { "day": "Tue", "type": "interval", "km": 10.5, "title": { "tr": "2x3000m İnterval", "en": "2x3000m Intervals" }, "detail": { "tr": "15 dk ısınma + 2x3000m İnterval + 15 dk soğuma", "en": "15m WU + 2x3000m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 12.5, "title": { "tr": "8K Tempo", "en": "8K Tempo" }, "detail": { "tr": "15 dk ısınma + 8K Tempo + 15 dk soğuma", "en": "15m WU + 8K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme", "en": "Full rest" } },
+        { "day": "Fri", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K kolay koşu", "en": "14K easy run" } }
+      ]
+    },
+    {
+      "week": 13,
+      "totalKm": 100,
+      "phase": "peak_taper",
+      "isPeak": true,
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 14.5, "title": { "tr": "10K Tempo (Zirve Haftası)", "en": "10K Tempo (Peak Week)" }, "detail": { "tr": "15 dk ısınma + 10K Tempo + 15 dk soğuma", "en": "15m WU + 10K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 28, "title": { "tr": "28K Kolay Uzun", "en": "28K Easy Long" }, "detail": { "tr": "28K kolay uzun koşu — zirve haftası yüklemesi", "en": "28K easy long run — peak week load" } },
+        { "day": "Mon", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K kolay tempo", "en": "12K easy pace" } },
+        { "day": "Tue", "type": "interval", "km": 10.5, "title": { "tr": "4x1500m İnterval", "en": "4x1500m Intervals" }, "detail": { "tr": "15 dk ısınma + 4x1500m İnterval + 15 dk soğuma", "en": "15m WU + 4x1500m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 16.5, "title": { "tr": "12K Tempo", "en": "12K Tempo" }, "detail": { "tr": "15 dk ısınma + 12K Tempo + 15 dk soğuma", "en": "15m WU + 12K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + derin toparlanma", "en": "Full rest + deep recovery" } },
+        { "day": "Fri", "type": "easy", "km": 12, "title": { "tr": "12K Kolay Koşu", "en": "12K Easy Run" }, "detail": { "tr": "12K kolay koşu — 100K zirve haftası tamamlandı", "en": "12K easy run — 100K peak week complete" } }
+      ]
+    },
+    {
+      "week": 14,
+      "totalKm": 80,
+      "phase": "peak_taper",
+      "isTaper": true,
+      "days": [
+        { "day": "Sat", "type": "tempo", "km": 12.5, "title": { "tr": "8K Tempo (Taper Başlangıcı)", "en": "8K Tempo (Taper Start)" }, "detail": { "tr": "15 dk ısınma + 8K Tempo + 15 dk soğuma", "en": "15m WU + 8K Tempo + 15m CD" } },
+        { "day": "Sun", "type": "long", "km": 28, "title": { "tr": "28K Kolay Uzun", "en": "28K Easy Long" }, "detail": { "tr": "28K kontrollü kolay koşu (yalınayak çalışmayı bırak)", "en": "28K controlled easy run (stop barefoot drills now)" } },
+        { "day": "Mon", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K rahat tempo", "en": "10K easy pace" } },
+        { "day": "Tue", "type": "interval", "km": 9.5, "title": { "tr": "5x1000m İnterval", "en": "5x1000m Intervals" }, "detail": { "tr": "15 dk ısınma + 5x1000m İnterval + 15 dk soğuma", "en": "15m WU + 5x1000m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 10.5, "title": { "tr": "6K Tempo", "en": "6K Tempo" }, "detail": { "tr": "15 dk ısınma + 6K Tempo + 15 dk soğuma", "en": "15m WU + 6K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme — protein ağırlıklı beslenme bloğu", "en": "Full rest — protein-rich nutrition phase" } },
+        { "day": "Fri", "type": "easy", "km": 14, "title": { "tr": "14K Kolay Koşu", "en": "14K Easy Run" }, "detail": { "tr": "14K kolay koşu", "en": "14K easy run" } }
+      ]
+    },
+    {
+      "week": 15,
+      "totalKm": 64.4,
+      "phase": "peak_taper",
+      "isTaper": true,
+      "days": [
+        { "day": "Sat", "type": "long", "km": 21, "title": { "tr": "21K Kolay (Yarıştan 1 Hafta Önce)", "en": "21K Easy (1 Week Out)" }, "detail": { "tr": "21K üst sınır — aşırı yüklenmeden bacakları taze tut", "en": "21K cap — keep legs fresh without overloading" } },
+        { "day": "Sun", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K hafif tempo", "en": "10K light pace" } },
+        { "day": "Mon", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K akıcı tempo", "en": "10K smooth pace" } },
+        { "day": "Tue", "type": "interval", "km": 6.9, "title": { "tr": "6x400m Keskinlik", "en": "6x400m Sharpener" }, "detail": { "tr": "15 dk ısınma + 6x400m İnterval + 15 dk soğuma", "en": "15m WU + 6x400m Interval + 15m CD" } },
+        { "day": "Wed", "type": "tempo", "km": 9.5, "title": { "tr": "5K Akıcı Tempo", "en": "5K Light Tempo" }, "detail": { "tr": "15 dk ısınma + 5K Tempo + 15 dk soğuma", "en": "15m WU + 5K Tempo + 15m CD" } },
+        { "day": "Thu", "type": "rest", "km": 0, "title": { "tr": "Dinlenme", "en": "Rest" }, "detail": { "tr": "Tam dinlenme + ekipman kontrolü", "en": "Full rest + gear check" } },
+        { "day": "Fri", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K rahat koşu", "en": "10K relaxed run" } }
+      ]
+    },
+    {
+      "week": 16,
+      "totalKm": 46.2,
+      "phase": "peak_taper",
+      "isTaper": true,
+      "isRaceWeek": true,
+      "days": [
+        { "day": "Sat", "type": "easy", "km": 16, "title": { "tr": "16K Kolay (Yarış Haftası)", "en": "16K Easy (Race Week)" }, "detail": { "tr": "16K kolay koşu — zorlamadan akıcı", "en": "16K easy run — smooth without straining" } },
+        { "day": "Sun", "type": "easy", "km": 10, "title": { "tr": "10K Kolay Koşu", "en": "10K Easy Run" }, "detail": { "tr": "10K hafif tempo", "en": "10K light pace" } },
+        { "day": "Mon", "type": "normal", "km": 8, "title": { "tr": "8K Normal Koşu", "en": "8K Steady Run" }, "detail": { "tr": "8K bacakları canlı tutan normal ritim", "en": "8K steady rhythm to keep legs lively" } },
+        { "day": "Tue", "type": "interval", "km": 6.1, "title": { "tr": "8x200m Açılış", "en": "8x200m Strides/Openers" }, "detail": { "tr": "15 dk ısınma + 8x200m kısa açılış + 15 dk soğuma (karbonhidrat yüklemesi başlangıcı)", "en": "15m WU + 8x200m openers + 15m CD (start carb loading)" } },
+        { "day": "Wed", "type": "tempo", "km": 6.5, "title": { "tr": "2000m Yarış Ritmi", "en": "2000m Race-Rhythm" }, "detail": { "tr": "15 dk ısınma + 2000m akıcı + 15 dk soğuma (%70-75 kompleks karbonhidrat + yüksek su)", "en": "15m WU + 2000m smooth + 15m CD (70-75% complex carbs + high water)" } },
+        { "day": "Thu", "type": "rest", "km": 0, "title": { "tr": "Tam Dinlenme", "en": "Full Rest" }, "detail": { "tr": "Tam dinlenme, drop-bag ve zorunlu malzeme hazırlığı, erken uyku", "en": "Full rest, pack drop bag & mandatory gear, early sleep" } },
+        { "day": "Fri", "type": "easy", "km": 4.5, "title": { "tr": "30 dk Hafif Jogging & Yarış Hazırlığı", "en": "30m Light Jog & Race Prep" }, "detail": { "tr": "30 dk çok hafif jogging + 4-7-8 nefes — yeni gıda/ayakkabı deneme!", "en": "30m very light jog + 4-7-8 breathing — never try new food or shoes!" } }
+      ]
+    }
+  ],
+  "hill_block_5week": {
+    "description": {
+      "tr": "Patika, dağ ve ultra parkurları için 5 haftalık iniş-çıkış güç ve teknik adaptasyon bloğu.",
+      "en": "5-week ascent/descent strength and technical trail adaptation block."
+    },
+    "weeks": [
+      { "blockWeek": 1, "session": { "tr": "İniş/Çıkış 3 x 400m (1 dk dinlenme)", "en": "Downhill/Uphill 3 x 400m (1m rest)" }, "estimatedKm": 7.5 },
+      { "blockWeek": 2, "session": { "tr": "İniş/Çıkış 4 x 600m (2 dk dinlenme)", "en": "Downhill/Uphill 4 x 600m (2m rest)" }, "estimatedKm": 9.5 },
+      { "blockWeek": 3, "session": { "tr": "Çıkış/İniş 6 x 800m (2 dk dinlenme)", "en": "Uphill/Downhill 6 x 800m (2m rest)" }, "estimatedKm": 12.0 },
+      { "blockWeek": 4, "session": { "tr": "İniş/Çıkış 4 x 1000m (3 dk dinlenme)", "en": "Downhill/Uphill 4 x 1000m (3m rest)" }, "estimatedKm": 11.0 },
+      { "blockWeek": 5, "session": { "tr": "21K Dalgalı Patika Uzun Koşusu", "en": "21K Undulating Trail Long Run" }, "estimatedKm": 21.0 }
+    ],
+    "starterDrills": [
+      "6x100m @ %50 efor",
+      "8x50m @ %50 efor",
+      "6x200m @ %70-80 efor",
+      "8x200m @ %70-80 efor",
+      "10x200m @ %70-80 efor"
+    ],
+    "technicalDescent": {
+      "durationMin": "30-40",
+      "note": {
+        "tr": "İnişler zihinsel olarak çıkışlardan daha yıpratıcıdır; haftada 1 kez 30-40 dk teknik iniş pratiği yap. Aşırı tek yönlü yokuş koşusu adım hızını yavaşlatabilir.",
+        "en": "Descents cause greater mental fatigue than climbs; schedule a dedicated 30-40 min technical descent drill. Excessive uphill-only work can slow leg turnover."
+      }
+    },
+    "uphillForm": {
+      "tr": [
+        "Gövde dik, omuzlar rahat, çeneyi düşürmeden ileri bak.",
+        "Kollar gövdeye yakın ~90° açıyla ritmik salınsın.",
+        "Orta taban basışı ile kısa, seri ve yaylı adımlar at.",
+        "CO2 atılımı için düzenli ve tam nefes ver; uzun çıkışları küçük ara hedeflere böl.",
+        "Koşmanın hız kazandırmadığı dik eğimlerde güçlü yürüyüşe (power-hike) geç."
+      ],
+      "en": [
+        "Keep torso upright, shoulders relaxed, gaze forward without dropping your chin.",
+        "Swing arms rhythmically at ~90° close to your torso.",
+        "Land midfoot with short, quick, springy strides.",
+        "Exhale fully and regularly to clear CO2; break long climbs into mini-targets.",
+        "Power-hike steep gradients where running provides no speed advantage."
+      ]
+    },
+    "downhillKneeProtection": {
+      "tr": [
+        "Dizleri hafif bükülü tutarak doğal şok emici olarak kullan.",
+        "Topuk çarpmasından kaçın; orta taban basışı ve kısa hızlı adımlarla in.",
+        "Ayak bileklerini esnek bırak, hızı kademeli artır.",
+        "Teknik patikalarda aşırı yüksek tabanlı ayakkabılardan kaçın (bilek burkulma riski).",
+        "Manzara izlemek için mutlaka dur; iniş koşarken başını çevirme."
+      ],
+      "en": [
+        "Keep knees slightly bent to act as natural shock absorbers.",
+        "Avoid heel-striking; use midfoot landings and quick, short steps.",
+        "Keep ankles supple and build downhill speed gradually.",
+        "Avoid overly high-stack shoes on technical trails to prevent ankle rolls.",
+        "Always stop to view scenery—never look away while running downhill."
+      ]
+    },
+    "weightedPackConditioning": {
+      "tr": "İlk 2-3 hafta 1 gün çantalı (<1 saat) / 1 gün çantasız dönüşümlü çalış + haftada 1 kez uzun yüklü yürüyüş ekle; süreyi kademeli artır.",
+      "en": "For the first 2-3 weeks alternate 1 day with pack (<1 hr) / 1 day without + 1 weekly long loaded hike; progress duration gradually."
+    }
+  },
+  "beginner_0_to_5k": {
+    "rules": {
+      "startDurationMin": "10-15",
+      "earlyMaxHighHrMin": 40,
+      "paceCue": {
+        "tr": "Konuşma / şarkı söyleme temposu: nefes nefese kalmadan süreyi kademeli artır.",
+        "en": "Conversational / singing pace: extend duration gradually without gasping."
+      },
+      "baseComponents": {
+        "tr": ["40 dk tempolu yürüyüş", "35 dk hafif jog", "Bisiklet veya yüzme", "Esneme ve mobilite"],
+        "en": ["40 min brisk walk", "35 min light jog", "Cycling or swimming", "Stretching and mobility"]
+      },
+      "starterIntervalsAfterWeek3": {
+        "time": ["2x4 dk", "2x6 dk", "2x8 dk"],
+        "distance": ["6x800m", "10x400m", "12x400m"],
+        "short": ["4x90 sn", "5x2 dk", "6x1 dk"]
+      }
+    },
+    "barefoot4Week": {
+      "surface": { "tr": "Yalnızca çim, toprak veya kum gibi yumuşak zeminlerde.", "en": "Soft surfaces only: grass, dirt, or sand." },
+      "stopBeforeUltraWeeks": "2-3",
+      "weeks": [
+        { "week": 1, "plan": { "tr": "3 gün x 15-20 dk yalınayak yürüyüş", "en": "3 days x 15-20 min barefoot walk" } },
+        { "week": 2, "plan": { "tr": "4 gün x (10 dk yürüyüş + 15 dk yavaş koşu)", "en": "4 days x (10m walk + 15m slow run)" } },
+        { "week": 3, "plan": { "tr": "4 gün x (20 dk koşu + 10 dk yürüyüş)", "en": "4 days x (20m run + 10m walk)" } },
+        { "week": 4, "plan": { "tr": "4 gün x (30 dk koşu + 10 dk yürüyüş) + havlu toplama & parmak ucu yürüyüş", "en": "4 days x (30m run + 10m walk) + towel scrunches & toe walks" } }
+      ]
+    }
+  },
+  "drills": {
+    "breathing": {
+      "fourSevenEight": {
+        "name": { "tr": "4-7-8 Nefes Protokolü", "en": "4-7-8 Breathing Protocol" },
+        "cadence": { "tr": "Sabah ve akşam 3 set: 4 sn burundan al, 7 sn tut, 8 sn büzülmüş dudaktan ıslık gibi ver.", "en": "Morning & evening, 3 sets: 4s nasal inhale, 7s hold, 8s pursed-lip whistling exhale." },
+        "progression": [
+          { "week": 1, "minutes": 3 },
+          { "week": 2, "minutes": 5 },
+          { "week": 3, "minutes": 7 }
+        ],
+        "inRaceUse": {
+          "tr": "Yarış içinde stres veya sıvı kaybı kaynaklı nabız sıçramalarını düşürmek için kullan.",
+          "en": "Use in-race to calm dehydration or stress-induced heart rate spikes."
+        }
+      },
+      "lionBreath": {
+        "name": { "tr": "Aslan Nefesi", "en": "Lion Breath" },
+        "protocol": {
+          "tr": "Gün aşırı 3 set x 6 tekrar (oturarak 4 sn al, 7 sn tut, ağız açık dil dışarıda 8 sn sesli ver).",
+          "en": "Every other day, 3 sets x 6 reps (seated: 4s inhale, 7s hold, 8s audible exhale with mouth open & tongue out)."
+        }
+      },
+      "waterPressureHold": {
+        "name": { "tr": "Su Basıncı Nefes Tutma", "en": "Water Pressure Breath-Hold" },
+        "protocol": {
+          "tr": "Boyun hizasında suda veya evde su kabıyla 3 set x 5 tekrar x 30-40 sn.",
+          "en": "Neck-deep water or home basin: 3 sets x 5 reps x 30-40s."
+        }
+      },
+      "rhythmicSymmetry": {
+        "tr": "Koşarken nefes alışını sağ ve sol ayak basışına dönüşümlü denk getirerek tek bacak/kalça aşırı yüklenmesini önle.",
+        "en": "Alternate foot-strike inhale symmetry while running so load does not overload one leg or hip."
+      }
+    },
+    "specialRunning": {
+      "backwardRunning": {
+        "name": { "tr": "Geri Koşu Drili", "en": "Backward Running Drill" },
+        "benefit": {
+          "tr": "Arka zinciri (hamstring, kalça, sırt) aktive eder, diz darbesini azaltır, denge ve reaksiyonu geliştirir.",
+          "en": "Activates posterior chain (hamstrings/glutes/spine), lowers knee impact, improves balance and reaction."
+        }
+      },
+      "handsBehindBack": {
+        "name": { "tr": "Eller Arkada Koşu", "en": "Hands-Behind-Back Running" },
+        "protocol": {
+          "tr": "Düz zeminde başla; ilerledikçe 3 set x 5-6 dk yokuş çıkış veya 4x200m iniş. Göğsü açar, dik duruş ve merkez gücü kazandırır.",
+          "en": "Start flat; progress to 3 sets x 5-6m uphill or 4x200m downhill. Opens chest, reinforces upright posture and core."
+        }
+      }
+    },
+    "balanceDrills": {
+      "frequency": { "tr": "Haftada 3 kez ana koşu dışında (tercihen 4x200m / 4x400m gibi yüksek nabız sonrası).", "en": "3x/week outside main runs (ideally post-high-HR such as 4x200m / 4x400m)." },
+      "list": [
+        { "tr": "Karşı rüzgara karşı koşu", "en": "Headwind runs" },
+        { "tr": "Seksek drili: 3x30m (3 sağ / 3 sol)", "en": "Hopscotch drill: 3x30m (3R / 3L)" },
+        { "tr": "Eller arkada iniş koşusu: 4x200m", "en": "Hands-behind-back downhill: 4x200m" },
+        { "tr": "Tek ayak sıçramalar", "en": "Single-leg hops" },
+        { "tr": "İp atlama: 3x3 dk (1 dk dinlenme)", "en": "Jump rope: 3x3 min (1m rest)" },
+        { "tr": "Çift ayak ileri sıçrama: 4x10", "en": "Double-leg forward hops: 4x10" },
+        { "tr": "Ağırlıklı squat: 3x12", "en": "Weighted squat: 3x12" },
+        { "tr": "Dalgakıran / kayalık zemin geçişi: 4x2 dk", "en": "Uneven rock/breakwater runs: 4x2 min" },
+        { "tr": "Denge tahtası / dar hat yürüyüşü", "en": "Balance beam / narrow line walk" },
+        { "tr": "Lastik içi-dışı sıçramalar", "en": "Tire in-out jumps" },
+        { "tr": "Komando makas sıçrama: 3x30", "en": "Commando scissor jumps: 3x30" },
+        { "tr": "Patika taş sekme (rock-hopping)", "en": "Trail rock-hopping" },
+        { "tr": "Dengesiz zeminde tek ayak bekleme: 3x20-30 sn", "en": "Unstable single-leg stand: 3x20-30s" },
+        { "tr": "Tek ayak squat: 3 sağ / 3 sol x 10", "en": "Single-leg squat: 3R / 3L x 10" },
+        { "tr": "Orman iniş ağaç slalomu", "en": "Downhill forest tree slalom" }
+      ]
+    },
+    "strengthRoutine": {
+      "frequency": { "tr": "Haftada 2-3 kez, 3 set x 12-15 tekrar", "en": "2-3x/week, 3 sets x 12-15 reps" },
+      "exercises": {
+        "tr": ["Squat (3x12)", "Lunge (her bacak 3x12)", "Plank", "Mekik", "Şınav", "Barfiks", "Yerde yüzme (sırt)", "3-6 tekrar merdiven çıkışı"],
+        "en": ["Squat (3x12)", "Lunge (3x12/leg)", "Plank", "Sit-ups", "Push-ups", "Pull-ups", "Floor swim (back)", "3-6 stair repeats"]
+      }
+    }
+  },
+  "altitude_2000m_plus": {
+    "thresholdMeters": 2000,
+    "pronouncedMeters": 2500,
+    "paceSlowdownPct": 20,
+    "tempDropPer100to200mC": 1,
+    "acclimation": {
+      "tr": "İdeal 2-3 hafta (minimum 2-3 gün) aklimatizasyon; 2.500m'de 3 gün/3 gecelik tekrarlı kamplar kümülatif uyum sağlar. Deniz seviyesine indikten 2-3 gün içinde yarış.",
+      "en": "Ideally 2-3 weeks (minimum 2-3 days) acclimation; repeated 3-day/3-night camps at 2,500m build cumulative adaptation. Race within 2-3 days of descending to sea level."
+    },
+    "preAltitude3to4Days": {
+      "tr": [
+        "Günlük su tüketimini 2-3 katına çıkar (ör. 1L -> 2-3L).",
+        "C vitamini alımını artır.",
+        "Alkol ve sigarayı tamamen bırak/kes."
+      ],
+      "en": [
+        "Double or triple daily water intake (e.g., 1L -> 2-3L).",
+        "Increase Vitamin C intake.",
+        "Eliminate alcohol and smoking."
+      ]
+    },
+    "workoutAdjustments": {
+      "tr": [
+        "Deniz seviyesindeki tempona göre otomatik %20 daha yavaş başla.",
+        "Üst üste sert gün koyma; kolay/orta koşular + kısa intervaller (6-10x200m, 6-8x400m) tercih et.",
+        "Uzun duraklamalardan kaçın (vücut yüksek irtifada hızla soğur).",
+        "İrtifa çıkışlarında sakız çiğnemek basınç ve ağız kuruluğu semptomlarını hafifletmeye yardımcı olur."
+      ],
+      "en": [
+        "Start 20% slower than sea-level pace automatically.",
+        "Avoid consecutive hard days; favor easy/moderate runs + short intervals (6-10x200m, 6-8x400m).",
+        "Avoid long stops (body cools rapidly at altitude).",
+        "Chewing gum on high-altitude climbs helps ease altitude mouth/pressure symptoms."
+      ]
+    },
+    "mandatorySafety": {
+      "tr": [
+        "Acil durum termal battaniye",
+        "UV korumalı güneş gözlüğü ve güneş kremi",
+        "Eldiven ve ısı koruyan çorap/ayakkabı (uç bölgeler en hızlı soğur)",
+        "Nefes alan iç katman + rüzgar/su geçirmez dış katman",
+        "Kulaklık KESİNLİKLE takma (taş düşmesi ve sesli uyarıları duyabilmek için)"
+      ],
+      "en": [
+        "Emergency thermal blanket",
+        "UV-protective sunglasses and sunscreen",
+        "Gloves and warm socks/footwear (extremities lose heat fastest)",
+        "Moisture-wicking base layer + wind/waterproof shell",
+        "NO headphones (must hear falling rocks and trail alerts)"
+      ]
+    }
+  },
+  "nutrition_hydration": {
+    "preRaceCarbLoad": {
+      "tr": [
+        "15 günlük yaklaşım: İlk 12 gün protein ağırlıklı dengeli beslenme.",
+        "Son 3-4 gün günlük kalorinin %70-75'ini kompleks karbonhidratlardan (makarna, patates, tam buğday ekmek, tahıllar, meyve) sık ve küçük öğünlerle al.",
+        "Su tüketimini artır, basit rafine şekerlerden kaçın.",
+        "Yarış günü daha önce antrenmanda denemediğin hiçbir gıdayı tüketme."
+      ],
+      "en": [
+        "15-day approach: First 12 days protein-rich balanced nutrition.",
+        "Final 3-4 days: 70-75% of calories from complex carbs (pasta, potatoes, whole-wheat bread, grains, fruit) in small frequent meals.",
+        "Increase water intake and avoid simple refined sugars.",
+        "Never test any new food on race day."
+      ]
+    },
+    "raceMorning": {
+      "timingHoursBefore": "2-3",
+      "short": {
+        "tr": "Kısa yarış (~10K-12K): Sade kahve veya 2-3 hurma + yarım muz.",
+        "en": "Short race (~10K-12K): Black coffee or 2-3 dates + half a banana."
+      },
+      "longUltra": {
+        "tr": "Uzun / Ultra (2-3 saat önce): Süt/meyve suyu ile yulaf + muz + 1 yemek kaşığı bal; VEYA hassas mide için 2 saat önce yarım tabak sade makarna; VEYA dayanıklılık için 2-3 saat önce mercimek çorbası.",
+        "en": "Long / Ultra (2-3h prior): Oats with milk/juice + banana + 1 tbsp honey; OR half plate plain pasta 2h prior for sensitive stomachs; OR lentil soup 2-3h prior for endurance."
+      }
+    },
+    "inRaceFueling": {
+      "carbsGramsPerHour": { "min": 60, "max": 80 },
+      "bcaaRule": {
+        "tr": "Ultralarda her 2 saatte bir 1g BCAA.",
+        "en": "In ultras, 1g BCAA every 2 hours."
+      },
+      "rules": {
+        "tr": [
+          "Saat başı 60-80g karbonhidrat hedefle (hızlı jel/bar su ile + sürdürülebilir gerçek gıdalar).",
+          "Tatlı + tuzlu/ekşi dengesi kur: Yalnızca tatlı tüketimi mide bulantısı ve kusmaya yol açar.",
+          "Gerçek gıda seçenekleri: meyve/domates püresi, kuruyemiş, tam tahıllı ekmek, makarna, tuzlu kraker/ev yapımı tuzlu kurabiye, az yağlı peynir, CP mercimek çorbası, sıcakta yoğurt.",
+          "Elektrolit: Kramp ve parmak şişmesini önlemek için tuz tableti veya suya kaya tuzu kristali.",
+          "Kafein: Kontrollü kullan; erken saatlerde aşırı kafein erken tükenmeye ve uyku kalitesinde düşüşe yol açar."
+        ],
+        "en": [
+          "Target 60-80g carbs per hour (fast gels/bars with water + sustained real foods).",
+          "Balance sweet + salty/sour: sweet-only fueling triggers severe nausea and vomiting.",
+          "Real-food options: fruit/tomato purees, nuts, whole-grain bread, pasta, crackers/salty homemade cookies, low-fat cheese, CP lentil soup, yogurt in heat.",
+          "Electrolytes: Salt tablets or rock salt crystals in water to prevent cramps and finger swelling.",
+          "Caffeine: Use moderately; excess early caffeine accelerates depletion and hurts recovery sleep."
+        ]
+      }
+    },
+    "hydration": {
+      "cadence": {
+        "tr": "Susamadan iç: Her 2-3 km'de 2-3 yudum (veya 3-4 km'de 3-4 yudum). Bir seferde aşırı su yutma.",
+        "en": "Drink before thirst: 2-3 sips every 2-3 km (or 3-4 sips every 3-4 km). Never gulp large volumes at once."
+      },
+      "warnings": {
+        "tr": [
+          "Hiponatremi uyarısı: Katı gıda ve elektrolit olmadan aşırı saf su içmek su zehirlenmesine ve kusmaya neden olur.",
+          "%3 vücut ağırlığı sıvı kaybı performansı keskin biçimde düşürür; idrar rengini ve antrenman öncesi/sonrası kiloyu izle.",
+          "Sıcak havalarda serinleme: Yüz, ense ve bilekleri ıslat; açık renkli nefes alan kıyafet, şapka, güneş gözlüğü ve buzlu ense bandı kullan."
+        ],
+        "en": [
+          "Hyponatremia warning: Excess plain water without solids/electrolytes causes water intoxication and vomiting.",
+          "A 3% bodyweight fluid loss sharply degrades performance; track urine color and pre/post run weight.",
+          "Heat cooling: Wet face, neck, and wrists; wear light breathable colors, cap, sunglasses, and ice neck wrap."
+        ]
+      }
+    }
+  },
+  "safety_recovery_gear": {
+    "hypothermia": {
+      "thresholdC": 35,
+      "rules": {
+        "tr": [
+          "Hipotermi (<35°C) ıslaklık + rüzgar + soğuk + düşük kalori/susuzluk birleşiminde hızla gelişir.",
+          "200g'lık su geçirmez yağmurluğu asla ihmal etme; ıslanan kıyafetler yaklaşık 2 kg ek yük ve hızlı ısı kaybı yaratır.",
+          "Drop-bag istasyonlarında ıslak kıyafet ve çorapları kuru katmanlarla değiştir; düzenli kalori/protein alımını kesme."
+        ],
+        "en": [
+          "Hypothermia (<35°C) strikes rapidly when wet/wind/cold combine with low calories and dehydration.",
+          "Never skip a 200g waterproof rain shell—wet clothes add ~2kg weight and accelerate heat loss.",
+          "Change wet layers and socks at drop bags; keep taking in steady calories and protein."
+        ]
+      }
+    },
+    "recoveryProtocol": {
+      "tr": [
+        "Uzun koşu/yarış sonrası 5-15 dk alt vücuda soğuk su uygulaması + 10-15 dk sabunlu masaj (ödem ve inflamasyonu azaltır).",
+        "4-5 saat sonra ılık duş/banyo ile kas gevşetme.",
+        "Karbonhidrat + protein (ör. whey protein) + yeşil yapraklı sebzelerle glikojen ve kas onarımı.",
+        "Uykudan 30 dk önce Magnezyum; düzenli B12 ve C vitamini desteği. En güçlü toparlanma kaliteli uykudur."
+      ],
+      "en": [
+        "Post-long-run/race: 5-15 min cold water on lower body + 10-15 min soap massage (reduces edema and inflammation).",
+        "Warm bath/shower 4-5 hours later for muscle relaxation.",
+        "Refuel with carbs + protein (e.g., whey protein) + leafy greens.",
+        "Magnesium 30 min before sleep; B12 & Vitamin C support. Quality sleep is your primary recovery tool."
+      ]
+    },
+    "missedWorkoutRule": {
+      "title": {
+        "tr": "Kaçırılan Antrenmanın Telafisi Yoktur",
+        "en": "Never Stack Missed Workouts"
+      },
+      "message": {
+        "tr": "Kaçırdığın antrenmanı ertesi güne ASLA ekleme (ör. kaçan 20K + ertesi gün 30K = 50K yapma). Tek bir antrenman kaçırmak yaklaşık 1 haftalık ivmeyi, 1 hafta kaçırmak yaklaşık 1 aylık ritmi etkiler; ancak üst üste yığmak doğrudan sakatlığa yol açar. Bu günü temizce kapat ve sıradaki planlı antrenmana taze devam et.",
+        "en": "NEVER stack a missed workout onto the next day (e.g., missed 20K + next day 30K != 50K). Missing 1 session costs ~1 week of momentum and 1 missed week costs ~1 month, but cramming mileage causes injury. Close this day cleanly and resume your next scheduled session fresh."
+      }
+    },
+    "cpAndRaceStrategy": {
+      "tr": [
+        "Kontrol noktası (CP) duraklamalarını kısa tut; kaslar soğur ve zihin bırakma isteği üretir.",
+        "Hedef tempodan daha yavaş başla; GPS takıntısı yerine nefes ve beden hissine göre koşu ekonomisini yönet."
+      ],
+      "en": [
+        "Keep aid station (CP) stops brief—muscles cool rapidly and the mind urges quitting.",
+        "Start slower than goal pace; manage running economy by breath and body feel rather than GPS obsession."
+      ]
+    },
+    "gearBase": {
+      "road": {
+        "tr": ["Test edilmiş yol koşu ayakkabısı", "Dikişsiz teknik çorap", "Nefes alan koşu tişörtü ve şort", "Saat / su matarası"],
+        "en": ["Tested road running shoes", "Seamless technical socks", "Breathable singlet/shirt & shorts", "Watch / handheld flask"]
+      },
+      "trail": {
+        "tr": ["Zemine uygun dişli ve test edilmiş patika ayakkabısı (teknik inişte aşırı yüksek tabandan kaçın)", "Koşu yeleği + yumuşak mataralar", "Baton (kayalık teknik inişlerde dikkatli kullan)", "Kompresyon çorabı", "Rüzgarlık / 200g su geçirmez yağmurluk", "Düdük ve acil durum termal battaniyesi"],
+        "en": ["Terrain-matched tested trail shoes (avoid overly high stack on technical descents)", "Hydration vest + soft flasks", "Poles (use carefully on rocky technical descents)", "Genuine compression socks", "Windbreaker / 200g waterproof rain jacket", "Whistle and emergency thermal blanket"]
+      },
+      "ultraExtra": {
+        "tr": ["2 adet kafa lambası (yedek lambayı çanta içinde darbeden koru) + yedek pil", "Drop-bag kuru iç katman, yedek çorap ve yedek ayakkabı", "Vazelin / sürtünme önleyici krem", "Tuz tableti, BCAA ve tatlı+tuzlu gerçek gıda paketleri"],
+        "en": ["2 headlamps (protect spare inside pack) + backup batteries", "Drop-bag dry base layer, spare socks, and spare shoes", "Anti-chafe balm", "Salt tablets, BCAA, and balanced sweet+salty real food packs"]
+      }
+    }
+  },
+  "race_presets": [
+    {
+      "id": "kapadokya",
+      "name": { "tr": "Kapadokya Ultra", "en": "Cappadocia Ultra" },
+      "distance": "50k-80k",
+      "suggestedWeeks": 16,
+      "surface": "trail",
+      "elevationNote": {
+        "tr": "38K / 64K / 119K — dalgalı vadiler, kumlu/tozlu patikalar, gündüz sıcak / gece serin. 119K öncesi 3-4 kısa ultra bitirmiş ol.",
+        "en": "38K / 64K / 119K — rolling valleys, sandy/dusty trails, hot days and cool nights. Complete 3-4 shorter ultras before 119K."
+      }
+    },
+    {
+      "id": "sumela",
+      "name": { "tr": "Sümela Ultra", "en": "Sumela Ultra" },
+      "distance": "50k-80k",
+      "suggestedWeeks": 16,
+      "surface": "trail",
+      "elevationNote": {
+        "tr": "Islak, dik Karadeniz orman patikaları, sis ve yağmur ihtimali — yüksek tutuşlu taban ve 200g su geçirmez yağmurluk kritik.",
+        "en": "Wet, steep Black Sea mountain trails with fog/rain risk — aggressive outsole grip and 200g waterproof shell are critical."
+      }
+    },
+    {
+      "id": "tahtali",
+      "name": { "tr": "Tahtalı Run to Sky", "en": "Tahtali Run to Sky" },
+      "distance": "50k-80k",
+      "suggestedWeeks": 12,
+      "surface": "altitude",
+      "elevationNote": {
+        "tr": "Deniz seviyesinden 2.365m zirveye keskin kayalık tırmanış — 27K dağ parkuru ~50K yol eforuna denktir. 2.000m+ kuralları aktif.",
+        "en": "Sea-to-summit 2,365m steep rocky climb — 27K mountain effort equals ~50K road effort. 2,000m+ rules activated."
+      }
+    },
+    {
+      "id": "aladaglar",
+      "name": { "tr": "Aladağlar Sky Trail", "en": "Aladaglar Sky Trail" },
+      "distance": "50k-80k",
+      "suggestedWeeks": 16,
+      "surface": "altitude",
+      "elevationNote": {
+        "tr": "45K yüksek dağ parkuru, 3.350m üstü 3 zirve (3.723m'ye kadar), 2.5 km'de 700m tırmanış — 2.000m+ %20 tempo uyarlaması otomatik aktif.",
+        "en": "45K sky trail, 3 peaks above 3,350m (up to 3,723m), 700m climb in 2.5km — 2,000m+ 20% pace adjustment auto-enabled."
+      }
+    },
+    {
+      "id": "custom",
+      "name": { "tr": "Özel Yarış", "en": "Custom Race" },
+      "distance": "21k",
+      "suggestedWeeks": 12,
+      "surface": "road",
+      "elevationNote": {
+        "tr": "Kendi mesafe, zemin, süre ve irtifa profiline göre tamamen kişiselleştirilmiş Peykrun planı.",
+        "en": "Fully customized Peykrun plan tailored to your exact distance, surface, duration, and altitude."
+      }
+    }
+  ]
+}

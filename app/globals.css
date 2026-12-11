@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-peyk-navy: #0a2463;
+  --color-peyk-orange: #ff6b00;
+  --color-peyk-white: #ffffff;
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Range Slider for 10K Time */
+input[type="range"].peyk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0a2463 0%, #ff6b00 100%);
+  outline: none;
+}
+
+input[type="range"].peyk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #ff6b00;
+  box-shadow: 0 2px 8px rgba(10, 36, 99, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].peyk-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].peyk-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #ff6b00;
+  box-shadow: 0 2px 8px rgba(10, 36, 99, 0.25);
+  cursor: pointer;
+}
+
+/* Wizard & Mountain Animations */
+@keyframes peykFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes peykFlagWave {
+  0%, 100% {
+    transform: skewY(0deg);
+  }
+  50% {
+    transform: skewY(-6deg) scaleX(1.04);
+  }
+}
+
+@keyframes peykFlagPop {
+  0% {
+    transform: scale(0.6) translateY(8px);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(1.12) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-peyk-step {
+  animation: peykFadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-flag-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: peykFlagWave 1.8s ease-in-out infinite;
+}
+
+.animate-flag-pop {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: peykFlagPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Print / A4 PDF Rules */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}

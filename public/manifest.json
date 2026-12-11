@@ -1,0 +1,25 @@
+{
+  "name": "Peykrun — Koşu & Ultra Maraton Antrenman Motoru",
+  "short_name": "Peykrun",
+  "description": "Sıfır sohbet, anında kişiselleştirilmiş koşu ve ultra maraton antrenman planı, GPX profili, D+ hedefleri ve yarış günü beslenme motoru.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A2463",
+  "orientation": "portrait-primary",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
